@@ -1,0 +1,19 @@
+{% extends "blogs/base.html" %}
+{% block title %}{% if post %}编辑文章{% else %}写文章{% endif %}{% endblock %}
+{% block content %}
+  <section class="paper">
+    <a class="back" href="{% url 'blogs:home' %}{% if post %}#post-{{ post.pk }}{% endif %}">← 返回首页</a>
+    <h1>{% if post %}编辑文章{% else %}写文章{% endif %}</h1>
+    <p class="hint">作者：{{ user.username }}　·　发布后所有人可读</p>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      {{ form.title.label_tag }}{{ form.title }}{{ form.title.errors }}
+      {{ form.text.label_tag }}{{ form.text }}{{ form.text.errors }}
+      <div class="actions">
+        <button class="btn" type="submit">{% if post %}保存修改{% else %}发布文章{% endif %}</button>
+        <a href="{% url 'blogs:home' %}{% if post %}#post-{{ post.pk }}{% endif %}">取消</a>
+      </div>
+    </form>
+  </section>
+{% endblock %}

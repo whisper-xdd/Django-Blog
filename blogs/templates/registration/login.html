@@ -1,0 +1,15 @@
+{% extends "blogs/base.html" %}
+{% block title %}登录{% endblock %}
+{% block content %}
+<section class="paper auth">
+  <a class="back" href="{% url 'blogs:home' %}">← 返回首页</a>
+  <h1>登录拾页</h1>
+  <form method="post">
+    {% csrf_token %}
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+    {{ form.as_div }}
+    <button class="btn" type="submit">登录</button>
+  </form>
+  <p>还没有账号？ <a href="{% url 'signup' %}">注册</a></p>
+</section>
+{% endblock %}

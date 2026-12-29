@@ -1,0 +1,42 @@
+{% load static %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}校园手记{% endblock %} · 拾页</title>
+  <link rel="stylesheet" href="{% static 'blogs/site.css' %}">
+  <link rel="icon" href="{% static 'blogs/leaf.svg' %}" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip" href="#content">跳至正文</a>
+  <header>
+    <div class="wrap navbar">
+      <a class="brand" href="{% url 'blogs:home' %}">
+        <img src="{% static 'blogs/leaf.svg' %}" width="32" height="32" alt="">
+        拾页
+      </a>
+      <nav aria-label="用户操作">
+        {% if user.is_authenticated %}
+          <span class="account" title="{{ user.username }}">{{ user.username }}</span>
+          {% if user.is_staff %}<a class="manage" href="{% url 'admin:index' %}">管理</a>{% endif %}
+          <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}<button class="plain" type="submit">退出</button>
+          </form>
+          <a class="btn" href="{% url 'blogs:new_post' %}"><span aria-hidden="true">＋</span> 写文章</a>
+        {% else %}
+          <a href="{% url 'login' %}">登录</a>
+          <a class="btn" href="{% url 'signup' %}">注册</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="content">
+    {% if messages %}
+      {% for message in messages %}<div role="status" class="notice">{{ message }}</div>{% endfor %}
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="wrap">拾页 <span>·</span> 校园手记</footer>
+</body>
+</html>

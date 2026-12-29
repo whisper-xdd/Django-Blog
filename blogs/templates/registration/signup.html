@@ -1,0 +1,14 @@
+{% extends "blogs/base.html" %}
+{% block title %}注册{% endblock %}
+{% block content %}
+<section class="paper auth">
+  <a class="back" href="{% url 'blogs:home' %}">← 返回首页</a>
+  <h1>创建账号</h1>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_div }}
+    <button class="btn" type="submit">注册并登录</button>
+  </form>
+  <p>已有账号？ <a href="{% url 'login' %}">登录</a></p>
+</section>
+{% endblock %}

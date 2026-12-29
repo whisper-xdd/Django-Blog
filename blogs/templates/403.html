@@ -1,0 +1,10 @@
+{% extends "blogs/base.html" %}
+{% block title %}无法编辑{% endblock %}
+{% block content %}
+  <section class="paper denied">
+    <span class="code">403</span>
+    <h1>只有作者可以编辑这篇文章</h1>
+    <p>你仍然可以在首页阅读所有公开文章。</p>
+    <a class="btn" href="{% url 'blogs:home' %}">返回首页</a>
+  </section>
+{% endblock %}
